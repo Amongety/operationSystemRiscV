@@ -52,7 +52,7 @@ void main(struct DtbPlatform DTB)
 
 	init_virtual_memory(root_page_table);
 	
-	// init_uart(&globalDTB.uart[0], queryMode);		// СРОЧНЫЙ ФИКС!
+	init_uart(&globalDTB.uart[0], queryMode);
 	if(!init_sdmmc(&globalDTB.sd)) PANIC("Error init SD-CARD");
 	
 	fsInitMinix3();
