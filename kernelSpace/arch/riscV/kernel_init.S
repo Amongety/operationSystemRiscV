@@ -1,3 +1,4 @@
+
 .section .text
 .global kernel_init
 kernel_init:

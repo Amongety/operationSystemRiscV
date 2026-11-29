@@ -1,3 +1,4 @@
+
 .option norvc				/* Гарантия 4 байтного размера инструкций */
 
 .section .text
@@ -192,3 +193,4 @@ kernel_trap_vector:
 	ld sp, 8 * 1(sp)
 
 	sret
+	
