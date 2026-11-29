@@ -33,6 +33,7 @@ bool init_dtb(uint8_t *dtb) {
 			bool sd = false;
 			bool gpio = false;
 			bool i2c = false;
+			bool pinmux = false;
 
 			while(token != FDT_END) {
 				token = bswap32(*((uint32_t*)structureBlock));
@@ -45,9 +46,10 @@ bool init_dtb(uint8_t *dtb) {
 					for(char* tst = name; *tst != '\0'; ++tst) sbi_console_putchar(*tst);
 
 					if(!strncmp(name, "uart@", 5) || !strncmp(name, "serial@", 7)) uart = true;
-					if(!strncmp(name, "cv-sd@", 6)) sd = true;
-					if(!strncmp(name, "gpio@", 5)) gpio = true;
-					if(!strncmp(name, "i2c@", 4)) i2c = true;
+					else if(!strncmp(name, "cv-sd@", 6)) sd = true;
+					else if(!strncmp(name, "gpio@", 5)) gpio = true;
+					else if(!strncmp(name, "i2c@", 4)) i2c = true;
+					else if(!strncmp(name, "pinctrl@", 8)) pinmux = true;
 
 					structureBlock += strlen(name) + 1;
 					structureBlock = (uint8_t*)(((uint64_t)structureBlock + 3) & ~3);
@@ -136,15 +138,30 @@ bool init_dtb(uint8_t *dtb) {
 											for(int i = 0; i < 30; ++i) sbi_console_putchar("Error GPIO. Max supported OS\n"[i]);
 										}
 									}
+
+									else if(pinmux) {
+										bool add = false;
+										uint64_t addr = bswap64(*((uint64_t*)structureBlock));
+										uint64_t size = bswap64(*((uint64_t*)(structureBlock + sizeof(uint64_t))));
+
+										if(dtbPlt.pinmux.addr == 0 && dtbPlt.pinmux.size == 0) {
+											dtbPlt.pinmux.addr = addr;
+											dtbPlt.pinmux.size = size;
+											add = true;
+											pinmux = false;
+										}
+
+										if(!add) {
+											for(int i = 0; i < 30; ++i) sbi_console_putchar("Error GPIO. Max supported OS\n"[i]);
+										}
+									}
 								}
 								break;
 							}
-
 						};
 
 						/* */
 						for(uint8_t* start = structureString + nameoff; *start != '\0'; ++start) {
-							
 							sbi_console_putchar(*start);
 						}
 						

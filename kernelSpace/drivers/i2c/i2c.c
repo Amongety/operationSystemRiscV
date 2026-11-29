@@ -1,7 +1,9 @@
 #include "../../../include/kernelSpace/drivers/i2c/i2c.h"
 
-void init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave) {
+int init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave) {
     volatile struct I2cReg *i2c = (struct I2cReg*)i2cInfo->addr;
+
+    if(i2cPinmuxInit(i2cInfo->addr) == -1) return -1;
 
     i2c->IC_ENABLE = 0;
 
@@ -47,6 +49,8 @@ void init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave) {
 
     i2c->IC_RX_TL = 0;
     i2c->IC_TX_TL = 0;
+
+    return 0;
 }
 
 static void sendCommandI2c(uint64_t addr, struct IC_DATA_CMD cmd) {
@@ -72,6 +76,7 @@ void writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
     sendCommandI2c(i2cInfo->addr, settings);
 
     while(i2c->IC_STATUS.ST_MST_ACTIVITY != 0) {};
+
     i2c->IC_ENABLE = 0;
 }
 

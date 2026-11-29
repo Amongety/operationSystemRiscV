@@ -47,6 +47,8 @@ bool sdSendCMD(volatile struct SdmmcReg *sdmmc, uint32_t cmd, uint32_t argument)
 bool init_sdmmc(struct SdCard *sdmmcInfo) {
 	volatile struct SdmmcReg* sdmmc = (struct SdmmcReg*)sdmmcInfo->addr;
 
+	if(sdmmcPinmuxInit(sdmmcInfo->addr) == -1) return false;
+
     sdSetClock(sdmmc, 0x80);
 	for(int i = 0; i < 1000; ++i) {}
 

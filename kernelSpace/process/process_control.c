@@ -89,6 +89,7 @@ struct Process* create_process(const char* path) {
 	map_page(newProc->root, (unsigned char*)globalDTB.sd.addr, (unsigned char*)globalDTB.sd.addr, 0x6 | 0xC0);
 	for(int i = 0; i < GPIO_MAX; ++i) map_page(newProc->root, (unsigned char*)globalDTB.gpio[i].addr, (unsigned char*)globalDTB.gpio[i].addr, 0x6 | 0xC0);
 	for(int i = 0; i < I2C_MAX; ++i) map_page(newProc->root, (unsigned char*)globalDTB.i2c[i].addr, (unsigned char*)globalDTB.i2c[i].addr, 0x6 | 0xC0);
+	map_page(newProc->root, (unsigned char*)globalDTB.pinmux.addr, (unsigned char*)globalDTB.pinmux.addr, 0x6 | 0xC0);
 
 	dealloc_page(buff, n);
 

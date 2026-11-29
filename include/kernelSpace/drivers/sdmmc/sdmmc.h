@@ -2,6 +2,7 @@
 #define __SDMMC_H__
 
 #include "../mmio.h"
+#include "../pinmux/pinmux.h"
 
 enum TransferMode {
 	NONDMA=0,

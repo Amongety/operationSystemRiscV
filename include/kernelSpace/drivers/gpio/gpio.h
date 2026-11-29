@@ -2,6 +2,7 @@
 #define __GPIO_H__
 
 #include "../mmio.h"
+#include "../pinmux/pinmux.h"
 
 #define GPIO_INPUT 0
 #define GPIO_OUTPUT 1
@@ -19,7 +20,7 @@
 #define OFFSET_GPIO_EXT_PORTA 0x50
 #define OFFSET_GPIO_LS_SYNC 0x60
 
-void init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode);
+int init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode);
 void setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value);
 uint32_t getGpio(struct Gpio *gpioInfo, uint64_t pin);
 

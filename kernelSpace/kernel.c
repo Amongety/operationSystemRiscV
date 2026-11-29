@@ -1,49 +1,6 @@
 #include "../include/kernelSpace/config.h"
 #include "../include/kernelSpace/arch/riscV/kernel_init.h"
 
-#define PINMUX_GPIO_A16 0x03001040
-#define PINMUX_GPIO_A17 0x03001044
-#define PINMUX_GPIO_A18 0x03001068
-#define PINMUX_GPIO_A19 0x03001064
-#define PINMUX_GPIO_A20 0x0300106C
-#define PINMUX_GPIO_A28 0x03001070
-
-int init_pinmux_gpioA(uint8_t pin) {
-    uint64_t addr;
-
-    switch(pin) {
-        case 16: addr = PINMUX_GPIO_A16; break;
-        case 17: addr = PINMUX_GPIO_A17; break;
-        case 18: addr = PINMUX_GPIO_A18; break;
-        case 19: addr = PINMUX_GPIO_A19; break;
-        case 20: addr = PINMUX_GPIO_A20; break;
-        case 28: addr = PINMUX_GPIO_A28; break;
-        default: return -1;
-    }
-
-    *(volatile uint32_t*)addr = 3;
-}
-
-#define PINMUX_I2C1_SDA 0x03001134UL
-#define PINMUX_I2C1_SCL 0x03001138UL
-
-void init_pinmux_i2c1(void) {
-    *(volatile uint32_t *)PINMUX_I2C1_SDA = 6;
-    *(volatile uint32_t *)PINMUX_I2C1_SCL = 6;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
 void main(struct DtbPlatform DTB) 
 {
 	globalDTB = DTB;
@@ -51,6 +8,8 @@ void main(struct DtbPlatform DTB)
 	uint64_t* root_page_table = (uint64_t*)alloc_pages(1);
 
 	init_virtual_memory(root_page_table);
+
+	if(pinmuxInitFixBootloader() == -1) PANIC("Error init PINMUX fix bootloader");
 	
 	init_uart(&globalDTB.uart[0], queryMode);
 	if(!init_sdmmc(&globalDTB.sd)) PANIC("Error init SD-CARD");
@@ -70,13 +29,11 @@ void main(struct DtbPlatform DTB)
 	console_printf(&globalDTB.uart[0], "SD CARD. Addr: %x. Size: %x\r\n", globalDTB.sd.addr, globalDTB.sd.size);
 	for(int i = 0; i < GPIO_MAX; ++i) console_printf(&globalDTB.uart[0], "GPIO%d. Addr: %x. Size: %x\r\n", i, globalDTB.gpio[i].addr, globalDTB.gpio[i].size);
 	for(int i = 0; i < I2C_MAX; ++i) console_printf(&globalDTB.uart[0], "I2C%d. Addr: %x. Size: %x\r\n", i, globalDTB.i2c[i].addr, globalDTB.i2c[i].size);
+	console_printf(&globalDTB.uart[0], "PINMUX. Addr: %x. Size: %x\r\n", globalDTB.pinmux.addr, globalDTB.pinmux.size);
 
-	init_pinmux_gpioA(28);
-	init_pinmux_i2c1();
-
+	create_process("/user.elf");
 	// create_process("/user.elf");
-	// create_process("/user.elf");
-	// sbi_set_timer(1);
+	sbi_set_timer(1);
 
 	/*long fd = mkdirMinix3("/trt", 0755);
 	long fd2 = openMinix3("/trt/testFile", 0755);

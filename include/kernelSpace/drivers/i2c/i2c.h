@@ -2,6 +2,7 @@
 #define __I2C_H__
 
 #include "../mmio.h"
+#include "../pinmux/pinmux.h"
 
 struct IC_CON {
     volatile uint32_t MASTER_MODE:1;
@@ -127,7 +128,7 @@ enum I2Cmode {
     SLAVE
 };
 
-void init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave);
+int init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave);
 static void sendCommandI2c(uint64_t addr, struct IC_DATA_CMD cmd);
 void writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);
 void readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);

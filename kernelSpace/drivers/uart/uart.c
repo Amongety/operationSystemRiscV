@@ -1,7 +1,9 @@
 #include "../../include/kernelSpace/drivers/uart/uart.h"
 
-void init_uart(struct Uart *uartInfo, enum UARTmode mode) {
+int init_uart(struct Uart *uartInfo, enum UARTmode mode) {
 	volatile struct UartReg *UARTinit = (struct UartReg*)uartInfo->addr;
+
+	if(uartPinmuxInit(uartInfo->addr) == -1) return -1;
 	
 	switch(mode) {
 		case queryMode: {
@@ -42,6 +44,8 @@ void init_uart(struct Uart *uartInfo, enum UARTmode mode) {
 			break;
 		}
 	};
+
+	return 0;
 }
 
 void writeUart(struct Uart *uartInfo, uint8_t symbol) {

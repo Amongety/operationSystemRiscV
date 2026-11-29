@@ -64,46 +64,49 @@ int main() {
 		else printfUART(DEVICE_UART0, "BMP280 READ ERROR = %d\r\n", ret);
 	}*/
 
+    int mode = queryMode;
+    ioctl(DEVICE_UART0, UART_SET_MODE, (void*)&mode);
+
     /* LCD 2400A */
     struct I2cArg i2c = {.mode=MASTER,.addr=LCD2004A_ADDR};
-    ioctl(DEVICE_I2C1, I2C_SET_MODE, (void*)&i2c);
-	lcdSend4Bits(DEVICE_I2C1, 0x30, 0);
+    ioctl(DEVICE_I2C2, I2C_SET_MODE, (void*)&i2c);
+	lcdSend4Bits(DEVICE_I2C2, 0x30, 0);
 	// delay(5);
 	for(int i = 0; i < 500000; ++i) {};
-	lcdSend4Bits(DEVICE_I2C1, 0x30, 0);
+	lcdSend4Bits(DEVICE_I2C2, 0x30, 0);
 	// delayMicroseconds(150);
 	for(int i = 0; i < 150000; ++i) {};
-	lcdSend4Bits(DEVICE_I2C1, 0x30, 0);
-	lcdSend4Bits(DEVICE_I2C1, 0x20, 0); // Переход в 4-битный режим
-	lcdCommand(DEVICE_I2C1, 0x28); // 2 строки (для логики дисплея), 5x8 матрица
-	lcdCommand(DEVICE_I2C1, 0x0C); // Дисплей включен, курсор выключен
-	lcdCommand(DEVICE_I2C1, 0x06); // Автоинкремент курсора
-	lcdCommand(DEVICE_I2C1, 0x01); // Очистка дисплея
+	lcdSend4Bits(DEVICE_I2C2, 0x30, 0);
+	lcdSend4Bits(DEVICE_I2C2, 0x20, 0); // Переход в 4-битный режим
+	lcdCommand(DEVICE_I2C2, 0x28); // 2 строки (для логики дисплея), 5x8 матрица
+	lcdCommand(DEVICE_I2C2, 0x0C); // Дисплей включен, курсор выключен
+	lcdCommand(DEVICE_I2C2, 0x06); // Автоинкремент курсора
+	lcdCommand(DEVICE_I2C2, 0x01); // Очистка дисплея
 	// delay(2);
 	for(int i = 0; i < 200000; ++i) {};
 	// Вывод текста
-	lcdSetCursor(DEVICE_I2C1, 0, 0);
-	lcdPrint(DEVICE_I2C1, "Hello, LCD 2004!");
-	lcdSetCursor(DEVICE_I2C1, 0, 1);
-	lcdPrint(DEVICE_I2C1, "I2C without lib.");
-	lcdSetCursor(DEVICE_I2C1, 0, 2);
-	lcdPrint(DEVICE_I2C1, "Line 3: OK");
-	lcdSetCursor(DEVICE_I2C1, 0, 3);
-	lcdPrint(DEVICE_I2C1, "Line 4: Ready");
+	lcdSetCursor(DEVICE_I2C2, 0, 0);
+	lcdPrint(DEVICE_I2C2, "Hello, LCD 2004!");
+	lcdSetCursor(DEVICE_I2C2, 0, 1);
+	lcdPrint(DEVICE_I2C2, "I2C without lib.");
+	lcdSetCursor(DEVICE_I2C2, 0, 2);
+	lcdPrint(DEVICE_I2C2, "Line 3: OK");
+	lcdSetCursor(DEVICE_I2C2, 0, 3);
+	lcdPrint(DEVICE_I2C2, "Line 4: Ready");
 	for(int i = 0; i < 5000000; ++i) {};
-	lcdCommand(DEVICE_I2C1, 0x01);
+	lcdCommand(DEVICE_I2C2, 0x01);
 
 	uint8_t tx = 0x00;
     uint8_t rx = 0;
     // Первый тест: P4 = 0
     i2c.reg=tx; i2c.rData=(void*)&rx; i2c.rLen=1;
-    ioctl(DEVICE_I2C1, I2C_READ_REG, (void*)&i2c);
+    ioctl(DEVICE_I2C2, I2C_READ_REG, (void*)&i2c);
     printfUART(DEVICE_UART0, "\r\nTX = %x RX = %x\r\n", tx, rx);
     if(rx & 0x10) printfUART(DEVICE_UART0, "TEST 1 FAILED\r\n");
     // Второй тест: P4 = 1
     tx = 0x10;
     i2c.reg=tx; i2c.rData=(void*)&rx; i2c.rLen=1;
-    ioctl(DEVICE_I2C1, I2C_READ_REG, (void*)&i2c);
+    ioctl(DEVICE_I2C2, I2C_READ_REG, (void*)&i2c);
     printfUART(DEVICE_UART0, "TX = %x RX = %x\r\n", tx, rx);
     if(rx & 0x10) printfUART(DEVICE_UART0, "I2C READ TEST OK\r\n");
     else printfUART(DEVICE_UART0, "TEST 2 FAILED\r\n");
@@ -113,13 +116,13 @@ int main() {
 	ioctl(DEVICE_GPIO0, GPIO_SET_MODE, (void*)&gpio);
 
 	for(int i = 0; i < 10; ++i) {
-		printfUART(DEVICE_UART0, "Set %d\r\n", 0);
-		gpio.value = 0;
-		ioctl(DEVICE_GPIO0, GPIO_WRITE, (void*)&gpio);
-		for(int i = 0; i < 5000000; ++i) {}
-		
         printfUART(DEVICE_UART0, "Set %d\r\n", 1);
 		gpio.value = 1;
+		ioctl(DEVICE_GPIO0, GPIO_WRITE, (void*)&gpio);
+		for(int i = 0; i < 5000000; ++i) {}
+
+		printfUART(DEVICE_UART0, "Set %d\r\n", 0);
+		gpio.value = 0;
 		ioctl(DEVICE_GPIO0, GPIO_WRITE, (void*)&gpio);
 		for(int i = 0; i < 5000000; ++i) {}
 	}

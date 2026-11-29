@@ -25,11 +25,17 @@ struct I2C {
 	uint64_t size;
 };
 
+struct PinMux {
+	uint64_t addr;
+	uint64_t size;
+};
+
 struct DtbPlatform {
 	struct Uart uart[UART_MAX];
 	struct SdCard sd;
 	struct Gpio gpio[GPIO_MAX];
 	struct I2C i2c[I2C_MAX];
+	struct PinMux pinmux;
 };
 
 #endif

@@ -1,11 +1,15 @@
 #include "../../../include/kernelSpace/drivers/gpio/gpio.h"
 
-void init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode) {
+int init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode) {
     volatile uint32_t* SWPORTA_DDR = (uint32_t*)(gpioInfo->addr + OFFSET_GPIO_SWPORTA_DDR);
     volatile uint32_t* INT_POLARITY = (uint32_t*)(gpioInfo->addr + OFFSET_GPIO_INT_POLARITY);
 
+    if(gpioPinmuxInit(gpioInfo->addr, pin) == -1) return -1;
+
     if(mode) *SWPORTA_DDR |= (1 << pin);
     else *SWPORTA_DDR &= (~(1 << pin));
+
+    return 0;
 }
 
 void setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value) {

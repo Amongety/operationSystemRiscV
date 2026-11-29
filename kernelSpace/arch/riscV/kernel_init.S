@@ -73,17 +73,11 @@ init_virtual_memory:
 	li a3, 0x6 | 0xC0
 	call id_map_page_range
 
-	/* PINMUX */
-	ld a0, 0(sp)
-	la a1, 0x03001000
-	la a2, 0x03002000
-	li a3, 0x6 | 0xC0
-	call id_map_page_range
-
-	/* UART */
+    /* UART */
     ld a0, 0(sp)
     la a1, globalDTB
     li a2, 5
+    li a3, 16
     call map_dtb_group
 
     /* SD CARD */
@@ -91,6 +85,7 @@ init_virtual_memory:
     la a1, globalDTB
     addi a1, a1, 80
     li a2, 1
+    li a3, 16
     call map_dtb_group
 
     /* GPIO */
@@ -98,6 +93,7 @@ init_virtual_memory:
     la a1, globalDTB
     addi a1, a1, 96
     li a2, 5
+    li a3, 16
     call map_dtb_group
 
     /* I2C */
@@ -105,6 +101,15 @@ init_virtual_memory:
     la a1, globalDTB
     addi a1, a1, 176
     li a2, 5
+    li a3, 16
+    call map_dtb_group
+
+    /* PINMUX */
+    ld a0, 0(sp)
+    la a1, globalDTB
+    addi a1, a1, 256
+    li a2, 1
+    li a3, 16
     call map_dtb_group
 	
 	ld a0, 0(sp)
@@ -123,41 +128,46 @@ init_virtual_memory:
 
 /* Парсер для перефирии >= 1 */
 map_dtb_group:
-    addi sp, sp, -32
-    sd ra, 24(sp)
-    sd s0, 16(sp)
-    sd s1, 8(sp)
-    sd s2, 0(sp)
+    addi sp, sp, -48
+    sd ra, 40(sp)
+    sd s0, 32(sp)
+    sd s1, 24(sp)
+    sd s2, 16(sp)
+    sd s3, 8(sp)
 
-    mv s0, a0				/* root_page_table */
-    mv s1, a1				/* указатель на структуру dtb */
-    mv s2, a2				/* кол-во устройств */
+    mv s0, a0       /* root_page_table */
+    mv s1, a1       /* Указатель на структуру */
+    mv s2, a2       /* Количество устройств */
+    mv s3, a3       /* Размер структуры */
 
 1:
     beqz s2, 3f
 
-    ld a1, 0(s1)			/* .addr */
-    ld a2, 8(s1)			/* .size */
+    ld a1, 0(s1)    /* .addr */
+    ld a2, 8(s1)    /* .size */
 
-	/* Защита от нулевого адреса */
-	beqz a2, 2f
+    /* Защита от нулевого адреса и размера */
+    beqz a1, 2f
+    beqz a2, 2f
 
-    add a2, a1, a2			/* addr_end = addr_start + size */
+    add a2, a1, a2  /* addr_end = addr + size */
     mv a0, s0
     li a3, 0x6 | 0xC0
 
     call id_map_page_range
 
-/* Цикл кол-во интерфейса */
 2:
-    addi s1, s1, 16			/* Следующая структура */
+    add s1, s1, s3  /* Следующая структура */
     addi s2, s2, -1
     j 1b
 
 3:
-    ld s2, 0(sp)
-    ld s1, 8(sp)
-    ld s0, 16(sp)
-    ld ra, 24(sp)
-    addi sp, sp, 32
-    ret
+    ld s3, 8(sp)
+    ld s2, 16(sp)
+    ld s1, 24(sp)
+    ld s0, 32(sp)
+    ld ra, 40(sp)
+
+    addi sp, sp, 48
+	ret
+ 

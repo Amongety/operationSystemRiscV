@@ -2,6 +2,7 @@
 #define __UART_H__
 
 #include "../mmio.h"
+#include "../pinmux/pinmux.h"
 
 enum UARTmode {
 	queryMode = 0,
@@ -46,7 +47,7 @@ struct UartReg {
 	volatile uint32_t DMASA;
 };
 
-void init_uart(struct Uart *uartInfo, enum UARTmode mode);
+int init_uart(struct Uart *uartInfo, enum UARTmode mode);
 void writeUart(struct Uart *uartInfo, uint8_t symbol);
 uint8_t readUart(struct Uart *uartInfo); 
 
