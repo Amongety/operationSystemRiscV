@@ -137,7 +137,7 @@ int pinmuxInitFixBootloader() - отключает PINMUX чтобы не был
 
 (pwm/pwm.c)
 Реализован интерфейс с работой шим сгнала (pwm)
-int init_pwm(struct Gpio *gpioInfo, uint64_t pinGpio, enum PwmMode mode) - инициализация пина шим. CONTINUOUS - постоянный шим (продолжительный). FIXED - задаем фиксированное число импульсов (фиксированный)
+int init_pwm(struct Gpio *gpioInfo, uint64_t pinGpio, enum PwmMode mode) - инициализация пина шим. CONTINUOUS - постоянный шим (продолжительный). FIXED - задаем фиксированное число импульсов - НЕ ПОДДЕРЖИВАЕТСЯ (фиксированный)
 void setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value) - устанавливаем интенсивность на шим пин
 int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio) - получаем интенсивность с шим порта
 
