@@ -1,6 +1,11 @@
 #include "../include/kernelSpace/config.h"
 #include "../include/kernelSpace/arch/riscV/kernel_init.h"
 
+struct testPWM {
+	struct Gpio gpio;
+	uint32_t pin;
+};
+
 void main(struct DtbPlatform DTB) 
 {
 	globalDTB = DTB;
@@ -30,10 +35,39 @@ void main(struct DtbPlatform DTB)
 	for(int i = 0; i < GPIO_MAX; ++i) console_printf(&globalDTB.uart[0], "GPIO%d. Addr: %x. Size: %x\r\n", i, globalDTB.gpio[i].addr, globalDTB.gpio[i].size);
 	for(int i = 0; i < I2C_MAX; ++i) console_printf(&globalDTB.uart[0], "I2C%d. Addr: %x. Size: %x\r\n", i, globalDTB.i2c[i].addr, globalDTB.i2c[i].size);
 	console_printf(&globalDTB.uart[0], "PINMUX. Addr: %x. Size: %x\r\n", globalDTB.pinmux.addr, globalDTB.pinmux.size);
+	for(int i = 0; i < PWM_MAX; ++i) console_printf(&globalDTB.uart[0], "PWM%d. Addr: %x. Size: %x\r\n", i, globalDTB.pwm[i].addr, globalDTB.pwm[i].size);
 
-	create_process("/user.elf");
+	struct testPWM pwmgpio[] = {{globalDTB.gpio[1], 11},  {globalDTB.gpio[1], 12}, {globalDTB.gpio[1], 19}, {globalDTB.gpio[1], 13}, {globalDTB.gpio[1], 20}, {globalDTB.gpio[0], 16}, {globalDTB.gpio[0], 17}, {globalDTB.gpio[0], 18}, {globalDTB.gpio[0], 19}, {globalDTB.gpio[4], 0}, {globalDTB.gpio[4], 1}, {globalDTB.gpio[4], 2}, {globalDTB.gpio[1], 1}, {globalDTB.gpio[1], 2}}; 
+	for(int i = 0; i < 14; ++i) {
+		console_printf(&globalDTB.uart[0], "%d\r\n", i);
+		if(i == 5 || i == 6) continue;
+		if(init_pwm(&pwmgpio[i].gpio, pwmgpio[i].pin, CONTINUOUS) == -1) {
+			console_printf(&globalDTB.uart[0], "Error init PWM\r\n");
+			return;
+		}
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 100000 - 1);
+		console_printf(&globalDTB.uart[0], "0 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 92668);
+		console_printf(&globalDTB.uart[0], "7.33 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 74975);
+		console_printf(&globalDTB.uart[0], "25.02 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 49951);
+		console_printf(&globalDTB.uart[0], "50.05 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 25024);
+		console_printf(&globalDTB.uart[0], "74.98 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+		setPwm(&pwmgpio[i].gpio, pwmgpio[i].pin, 2248);
+		console_printf(&globalDTB.uart[0], "97.75 = %d\r\n", getPwm(&pwmgpio[i].gpio, pwmgpio[i].pin));
+		for(int i = 0; i < 10000000; ++i) {};
+	}
+
 	// create_process("/user.elf");
-	sbi_set_timer(1);
+	// create_process("/user.elf");
+	// sbi_set_timer(1);
 
 	/*long fd = mkdirMinix3("/trt", 0755);
 	long fd2 = openMinix3("/trt/testFile", 0755);

@@ -112,6 +112,14 @@ init_virtual_memory:
     li a2, 1
     li a3, 16
     call map_dtb_group
+
+	/* PWM */
+	ld a0, 0(sp)
+    la a1, globalDTB
+    addi a1, a1, 272
+    li a2, 4
+    li a3, 16
+    call map_dtb_group
 	
 	ld a0, 0(sp)
 	mv t0, a0

@@ -37,6 +37,13 @@ int myarray[SIZE];
 int another_array[5] = {1, 2, 3, 4, 5};
 
 int main() {
+    int mode = queryMode;
+    ioctl(DEVICE_UART0, UART_SET_MODE, (void*)&mode);
+
+    /* PWM */
+    struct GpioArg pwm = {};
+	ioctl();
+
     /* AHT20 */
     /*int ret = aht20_init(DEVICE_I2C1, AHT20_ADDR);
 	printfUART(DEVICE_UART0, "AHT20 init: %d\r\n", ret);
@@ -64,11 +71,8 @@ int main() {
 		else printfUART(DEVICE_UART0, "BMP280 READ ERROR = %d\r\n", ret);
 	}*/
 
-    int mode = queryMode;
-    ioctl(DEVICE_UART0, UART_SET_MODE, (void*)&mode);
-
     /* LCD 2400A */
-    struct I2cArg i2c = {.mode=MASTER,.addr=LCD2004A_ADDR};
+    /*struct I2cArg i2c = {.mode=MASTER,.addr=LCD2004A_ADDR};
     ioctl(DEVICE_I2C2, I2C_SET_MODE, (void*)&i2c);
 	lcdSend4Bits(DEVICE_I2C2, 0x30, 0);
 	// delay(5);
@@ -109,10 +113,10 @@ int main() {
     ioctl(DEVICE_I2C2, I2C_READ_REG, (void*)&i2c);
     printfUART(DEVICE_UART0, "TX = %x RX = %x\r\n", tx, rx);
     if(rx & 0x10) printfUART(DEVICE_UART0, "I2C READ TEST OK\r\n");
-    else printfUART(DEVICE_UART0, "TEST 2 FAILED\r\n");
+    else printfUART(DEVICE_UART0, "TEST 2 FAILED\r\n");*/
 
     /* GPIO */
-	struct GpioArg gpio = {.pin=28,.mode=GPIO_OUTPUT};
+	/*struct GpioArg gpio = {.pin=28,.mode=GPIO_OUTPUT};
 	ioctl(DEVICE_GPIO0, GPIO_SET_MODE, (void*)&gpio);
 
 	for(int i = 0; i < 10; ++i) {
@@ -125,10 +129,10 @@ int main() {
 		gpio.value = 0;
 		ioctl(DEVICE_GPIO0, GPIO_WRITE, (void*)&gpio);
 		for(int i = 0; i < 5000000; ++i) {}
-	}
+	}*/
 	
     /* Test memory */
-    printfUART(DEVICE_UART0, "My array is at %x\r\n", (unsigned long)myarray);
+    /*printfUART(DEVICE_UART0, "My array is at %x\r\n", (unsigned long)myarray);
     printfUART(DEVICE_UART0, "I'm going to start crunching some numbers, so gimme a minute.\r\n", 0);
     for(int i = 0; i < SIZE; ++i) {
 		myarray[i] = another_array[i % 5];
@@ -136,7 +140,7 @@ int main() {
     for(int i = 0; i < 100000000; ++i) {
 		myarray[i % SIZE] += 1;
     }
-    printfUART(DEVICE_UART0, "Ok, I'm done crunching. Wanna see myarray[0]? It's %d\r\n", myarray[0]);
+    printfUART(DEVICE_UART0, "Ok, I'm done crunching. Wanna see myarray[0]? It's %d\r\n", myarray[0]);*/
 	
 	return 0;
 }

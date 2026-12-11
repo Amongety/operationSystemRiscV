@@ -3,6 +3,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include "../../bootloader/DTB/platformDevices.h"
 #include "../debug/kdebug.h"
 

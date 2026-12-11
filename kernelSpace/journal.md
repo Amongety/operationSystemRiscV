@@ -126,12 +126,20 @@ readRegI2c - чтение данных из устройства с выборо
 
 (pinmux/pinmux.c)
 Реализована работа с PINMIX - настройка GPIO (сигнальная линия)
+Есть глобальная переменная struct PinmuxPinout settingsPinmux[5][32], которая хранит в себе настройки пинов для gpio и pwm
 Основные функции
 static int pinmuxSet(uint64_t addr, uint64_t func) - для натсройки пина. addr - Адрес pinmux, func - тип PINMUX (i2c, gpio, uart, pwm и тд)
 static uint64_t pinmuxGet(uint64_t addr) - получение значение PINMUX
 static int pinmuxDisable(uint64_t addr, uint64_t func, uint64_t rep) - поменять значение PINMUX если равна func на rep
+const struct PinmuxPinout* getPinmuxPinout(uint64_t addr, uint32_t pinGpio) - получает значения для настроки пина по адресам и пинам gpio
 int pinmuxInitFixBootloader() - отключает PINMUX чтобы не было конфилктов для используемых интерфесов в ОС
 Оставшиеся функции служат вспомогательными, для устанвоки режима PINMUX 
+
+(pwm/pwm.c)
+Реализован интерфейс с работой шим сгнала (pwm)
+int init_pwm(struct Gpio *gpioInfo, uint64_t pinGpio, enum PwmMode mode) - инициализация пина шим. CONTINUOUS - постоянный шим (продолжительный). FIXED - задаем фиксированное число импульсов (фиксированный)
+void setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value) - устанавливаем интенсивность на шим пин
+int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio) - получаем интенсивность с шим порта
 
 **Файловая система (ФС) (filesystem/)**
 
