@@ -5,8 +5,9 @@ uint32_t getInodeSize(long inode_num) {
 	return inode.size;
 }
 
-void fsInitMinix3() {
-	parsingMBRPart(131, &LBA);
+int fsInitMinix3() {
+	if(parsingMBRPart(131, &LBA) == -1) return -1;
+
 	uint8_t buff[1024], zmap[1024], imap[1024];
 
 	readSDMMC(&globalDTB.sd, NONDMA, LBA + 2, (void*)buff, 1024);
@@ -16,7 +17,10 @@ void fsInitMinix3() {
 	if(superBlock.magic == MAGIC_MINIX_3) {
 		console_printf(&globalDTB.uart[0], "\r\nMINIX 3\r\n");
 		console_printf(&globalDTB.uart[0], "LBA: %d\r\nninodes: %d\r\nimap_blocks: %d\r\nzmap_blocks: %d\r\nfirst_data_zone: %d\r\nlog_zone_size: %d\r\nmax_size: %d\r\nzones: %d\r\nmagic: %d\r\nblock_size: %d\r\ndisk_version: %d\r\n", LBA, superBlock.ninodes, superBlock.imap_blocks, superBlock.zmap_blocks, superBlock.first_data_zone, superBlock.log_zone_size, superBlock.max_size, superBlock.zones, superBlock.magic, superBlock.block_size, superBlock.disk_version);
+		return 0;
 	}
+
+	return -1;
 }
 
 struct InodeMinix3 getInodeMinix3(long inode_num) {
@@ -568,6 +572,7 @@ long mkdirMinix3(const char* path, uint16_t mode) {
 			return -1;
 		}
 
+		parentInode = getInodeMinix3(di.parentInode);
 		++parentInode.nlinks;
 		putInodeMinix3(di.parentInode, parentInode);
 

@@ -37,14 +37,45 @@ int myarray[SIZE];
 int another_array[5] = {1, 2, 3, 4, 5};
 
 int main() {
-    int mode = queryMode;
-    ioctl(DEVICE_UART0, UART_SET_MODE, (void*)&mode);
+    static uint64_t uart[2] = {queryMode, 115200};
+    ioctl(DEVICE_UART0, UART_SET_MODE, (void*)uart);
 
-    /* PWM */
-    struct GpioArg pwm = {};
-	ioctl();
+    /* Test PWM */
+    /*struct TestPWM {struct GpioArg gpio; uint64_t device;};
+    static struct TestPWM tstPwm[14] = {{{.pin=11,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=12,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=19,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=13,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=20,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=16,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=17,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=18,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=19,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=0,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=1,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=2,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=1,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=2,.mode=CONTINUOUS},.device=DEVICE_PWM1}};
+    for(int i = 0; i < 14; ++i) {
+        if(i == 5 || i == 6) continue;
+	    if(ioctl(tstPwm[i].device, PWM_SET_MODE, (void*)&tstPwm[i].gpio) == -1) {
+            printfUART(DEVICE_UART0, "Error PWM. Device = %d Pin = %d\r\n", tstPwm[i].device, tstPwm[i].gpio.pin);
+            return -1;
+        }
+        tstPwm[i].gpio.value = 0;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "0 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+        tstPwm[i].gpio.value = 75;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "7.33 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+        tstPwm[i].gpio.value = 255;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "25 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+        tstPwm[i].gpio.value = 512;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "50 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+        tstPwm[i].gpio.value = 767;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "75 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+        tstPwm[i].gpio.value = 1023;
+        ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
+        printfUART(DEVICE_UART0, "100 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
+        for(int i = 0; i < 5000000; ++i) {};
+    }*/
 
-    /* AHT20 */
+    /* Test AHT20 */
     /*int ret = aht20_init(DEVICE_I2C1, AHT20_ADDR);
 	printfUART(DEVICE_UART0, "AHT20 init: %d\r\n", ret);
 	if(ret == 0) {
@@ -71,7 +102,7 @@ int main() {
 		else printfUART(DEVICE_UART0, "BMP280 READ ERROR = %d\r\n", ret);
 	}*/
 
-    /* LCD 2400A */
+    /* Test LCD 2400A */
     /*struct I2cArg i2c = {.mode=MASTER,.addr=LCD2004A_ADDR};
     ioctl(DEVICE_I2C2, I2C_SET_MODE, (void*)&i2c);
 	lcdSend4Bits(DEVICE_I2C2, 0x30, 0);
@@ -115,8 +146,10 @@ int main() {
     if(rx & 0x10) printfUART(DEVICE_UART0, "I2C READ TEST OK\r\n");
     else printfUART(DEVICE_UART0, "TEST 2 FAILED\r\n");*/
 
-    /* GPIO */
-	/*struct GpioArg gpio = {.pin=28,.mode=GPIO_OUTPUT};
+    /* Test GPIO */
+    /*struct TestGpio {struct GpioArg gpio; uint64_t device;};
+    struct TestGpio tstGpio[];
+	struct GpioArg gpio = {.pin=28,.mode=GPIO_OUTPUT};
 	ioctl(DEVICE_GPIO0, GPIO_SET_MODE, (void*)&gpio);
 
 	for(int i = 0; i < 10; ++i) {

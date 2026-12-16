@@ -22,7 +22,7 @@ uint64_t do_syscall(struct TrapFrame* tf) {
 				:
 				: "t0", "memory"
 			);
-			do_ioctl(tf->a0, tf->a1, (void*)tf->a2);
+			tf->a0 = do_ioctl(tf->a0, tf->a1, (void*)tf->a2);
 			
 			break;
 		default:

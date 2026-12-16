@@ -130,8 +130,8 @@ enum I2Cmode {
 
 int init_i2c(struct I2C *i2cInfo, enum I2Cmode mode, uint64_t addrSlave);
 static void sendCommandI2c(uint64_t addr, struct IC_DATA_CMD cmd);
-void writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);
-void readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);
-void readRegI2c(struct I2C *i2cInfo, uint8_t reg, uint8_t* rData, uint64_t rLen);
+int writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);
+int readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData);
+int readRegI2c(struct I2C *i2cInfo, uint8_t reg, uint8_t* rData, uint64_t rLen);
 
 #endif

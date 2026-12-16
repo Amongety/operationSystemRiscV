@@ -108,6 +108,10 @@ TODO:
 
 (drivers/uart.c)
 Реализован драйвер UART, с его помощью можно читать/записывать(uartRead/uartWrite) в коносоль данные
+int init_uart(struct Uart *uartInfo, enum UARTmode mode, uint64_t baudrate) - происходит инициализация UART, выбирая режим работы - queryMode (опрос), interruptMode (по прерыванию) DMAMode (обрабатывает контроллер DMA)
+baudrate - с какой скоростью просиходит передача данных
+int writeUart(struct Uart *uartInfo, uint8_t symbol) - запись в UART
+uint8_t readUart(struct Uart *uartInfo) - чтение с UART
 
 (drivers/sdmmc.c)
 Реализован драйвер sd-карты. Добавлена возможность чтения/запись по секторам через NONDMA, т.е. занимое процессорное время.
@@ -138,8 +142,8 @@ int pinmuxInitFixBootloader() - отключает PINMUX чтобы не был
 (pwm/pwm.c)
 Реализован интерфейс с работой шим сгнала (pwm)
 int init_pwm(struct Gpio *gpioInfo, uint64_t pinGpio, enum PwmMode mode) - инициализация пина шим. CONTINUOUS - постоянный шим (продолжительный). FIXED - задаем фиксированное число импульсов - НЕ ПОДДЕРЖИВАЕТСЯ (фиксированный)
-void setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value) - устанавливаем интенсивность на шим пин
-int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio) - получаем интенсивность с шим порта
+void setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value) - устанавливаем интенсивность на шим пин. Интенсивность от 0 до 1023
+int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio) - получаем интенсивность с шим порта. Интенсивность от 0 до 1023
 
 **Файловая система (ФС) (filesystem/)**
 

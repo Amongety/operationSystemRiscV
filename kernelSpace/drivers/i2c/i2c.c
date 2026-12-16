@@ -60,7 +60,7 @@ static void sendCommandI2c(uint64_t addr, struct IC_DATA_CMD cmd) {
     while(i2c->IC_INTR_STAT.R_TX_EMPTY != 1) {};
 }
 
-void writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
+int writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
     volatile struct I2cReg *i2c = (struct I2cReg*)i2cInfo->addr;
     struct IC_DATA_CMD settings = {0};
 
@@ -78,9 +78,11 @@ void writeI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
     while(i2c->IC_STATUS.ST_MST_ACTIVITY != 0) {};
 
     i2c->IC_ENABLE = 0;
+
+    return 0;
 }
 
-void readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
+int readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
     volatile struct I2cReg *i2c = (struct I2cReg*)i2cInfo->addr;
     struct IC_DATA_CMD settings = {.CMD=1};
     uint64_t rxLen = 0, txLen = 0;
@@ -105,9 +107,11 @@ void readI2c(struct I2C *i2cInfo, uint8_t* data, uint64_t lenData) {
 
     while(i2c->IC_STATUS.ST_MST_ACTIVITY != 0) {};
     i2c->IC_ENABLE = 0;
+
+    return 0;
 }
 
-void readRegI2c(struct I2C *i2cInfo, uint8_t reg, uint8_t* rData, uint64_t rLen) {
+int readRegI2c(struct I2C *i2cInfo, uint8_t reg, uint8_t* rData, uint64_t rLen) {
     volatile struct I2cReg *i2c = (struct I2cReg*)i2cInfo->addr;
     struct IC_DATA_CMD settings = {.CMD=0,.DAT=reg,.RESTART=1};
     uint64_t rxLen = 0, txLen = 0;
@@ -138,4 +142,6 @@ void readRegI2c(struct I2C *i2cInfo, uint8_t reg, uint8_t* rData, uint64_t rLen)
 
     while(i2c->IC_STATUS.ST_MST_ACTIVITY != 0) {};
     i2c->IC_ENABLE = 0;
+
+    return 0;
 }

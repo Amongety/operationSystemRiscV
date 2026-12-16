@@ -336,10 +336,10 @@ struct SdmmcReg {
 #define BLOCK_BYTE 512
 
 void sdSetClock(volatile struct SdmmcReg* sd, uint32_t div);
-bool sdSendCMD(volatile struct SdmmcReg *sdmmc, uint32_t cmd, uint32_t argument);
-bool init_sdmmc(struct SdCard *sdmmcInfo);
-bool writeSDMMC(struct SdCard *sdmmcInfo, enum TransferMode type, uint64_t index, void *buff, uint64_t size);
-bool readSDMMC(struct SdCard *sdmmcInfo, enum TransferMode type, uint64_t index, void *buff, uint64_t size);
-bool errSDMMC(volatile struct SdmmcReg *sdmmcInit, const char* typeFail, uint32_t cmd);
+int sdSendCMD(volatile struct SdmmcReg *sdmmc, uint32_t cmd, uint32_t argument);
+int init_sdmmc(struct SdCard *sdmmcInfo);
+int writeSDMMC(struct SdCard *sdmmcInfo, enum TransferMode type, uint64_t index, void *buff, uint64_t size);
+int readSDMMC(struct SdCard *sdmmcInfo, enum TransferMode type, uint64_t index, void *buff, uint64_t size);
+int errSDMMC(volatile struct SdmmcReg *sdmmcInit, const char* typeFail, uint32_t cmd);
 
 #endif

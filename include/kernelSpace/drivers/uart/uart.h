@@ -47,8 +47,8 @@ struct UartReg {
 	volatile uint32_t DMASA;
 };
 
-int init_uart(struct Uart *uartInfo, enum UARTmode mode);
-void writeUart(struct Uart *uartInfo, uint8_t symbol);
+int init_uart(struct Uart *uartInfo, enum UARTmode mode, uint64_t baudrate);
+int writeUart(struct Uart *uartInfo, uint8_t symbol);
 uint8_t readUart(struct Uart *uartInfo); 
 
 #endif

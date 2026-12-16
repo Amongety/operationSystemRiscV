@@ -7,6 +7,6 @@
 #include "../drivers/i2c/i2c.h"
 #include "../drivers/pwm/pwm.h"
 
-void do_ioctl(uint64_t device, uint64_t op, void* arg);
+int do_ioctl(uint64_t device, uint64_t op, void* arg);
 
 #endif

@@ -25,6 +25,12 @@ enum DeviceType {
     DEVICE_I2C2,
     DEVICE_I2C3,
     DEVICE_I2C4,
+
+    DEVICE_PWM0,
+    DEVICE_PWM1,
+    DEVICE_PWM2,
+    DEVICE_PWM3,
+    DEVICE_PWM4,
 };
 
 #define UART_SET_MODE 0
@@ -84,6 +90,15 @@ enum I2cMode {
     SLAVE,
 };
 
-void ioctl(uint64_t device, uint64_t op, void* arg);
+#define PWM_SET_MODE GPIO_SET_MODE
+#define PWM_WRITE GPIO_WRITE
+#define PWM_READ GPIO_READ
+
+enum PwmMode {
+    CONTINUOUS=0,
+    FIXED,
+};
+
+int ioctl(uint64_t device, uint64_t op, void* arg);
 
 #endif

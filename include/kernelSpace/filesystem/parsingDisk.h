@@ -12,6 +12,6 @@ struct MBRPartition {
 	uint32_t numberSectors;
 };
 
-void parsingMBRPart(uint8_t type, uint32_t* LBA);
+int parsingMBRPart(uint8_t type, uint32_t* LBA);
 
 #endif

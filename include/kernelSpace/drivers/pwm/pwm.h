@@ -92,7 +92,7 @@ enum PwmMode {
 };
 
 int init_pwm(struct Gpio *gpioInfo, uint64_t pinGpio, enum PwmMode mode);
-void setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value);
+int setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value);
 int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio);
 
 #endif

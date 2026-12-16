@@ -15,11 +15,13 @@ int init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode) {
     return 0;
 }
 
-void setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value) {
+int setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value) {
     volatile uint32_t* SWPORTA_DR = (uint32_t*)(gpioInfo->addr + OFFSET_GPIO_SWPORTA_DR);
 
     if(value) *SWPORTA_DR |= (1 << pin);
     else *SWPORTA_DR &= (~(1 << pin));
+
+    return 0;
 }
 
 uint32_t getGpio(struct Gpio *gpioInfo, uint64_t pin) {

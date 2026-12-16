@@ -21,7 +21,7 @@
 #define OFFSET_GPIO_LS_SYNC 0x60
 
 int init_GPIO(struct Gpio *gpioInfo, uint64_t pin, uint8_t mode);
-void setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value);
+int setGpio(struct Gpio *gpioInfo, uint64_t pin, uint32_t value);
 uint32_t getGpio(struct Gpio *gpioInfo, uint64_t pin);
 
 #endif
