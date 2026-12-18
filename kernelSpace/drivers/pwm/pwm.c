@@ -52,7 +52,7 @@ int setPwm(struct Gpio *gpioInfo, uint64_t pinGpio, uint64_t value) {
         return 0;
     }
 
-    *hlperiod = ((*period) - (value * (*period)) / 1023);
+    *hlperiod = ((*period) - (value * (*period)) / 512);
 
     pwm->PWMUPDATE.PWMUPDATE &= (~(1 << pwmChannel));
     pwm->PWMUPDATE.PWMUPDATE |= (1 << pwmChannel);
@@ -73,5 +73,5 @@ int getPwm(struct Gpio *gpioInfo, uint64_t pinGpio) {
     volatile uint32_t *period = ((uint32_t*)&pwm->PERIOD0) + pwmChannel * 2;
     volatile uint32_t *hlperiod = ((volatile uint32_t*)&pwm->HLPERIOD0) + pwmChannel * 2;
 
-    return ((((*period) - (*hlperiod)) * 1023 + (*period) / 2) / (*period));
+    return ((((*period) - (*hlperiod)) * 512 + (*period) / 2) / (*period));
 }

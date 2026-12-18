@@ -41,7 +41,7 @@ int main() {
     ioctl(DEVICE_UART0, UART_SET_MODE, (void*)uart);
 
     /* Test PWM */
-    /*struct TestPWM {struct GpioArg gpio; uint64_t device;};
+    struct TestPWM {struct GpioArg gpio; uint64_t device;};
     static struct TestPWM tstPwm[14] = {{{.pin=11,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=12,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=19,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=13,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=20,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=16,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=17,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=18,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=19,.mode=CONTINUOUS},.device=DEVICE_PWM0}, {{.pin=0,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=1,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=2,.mode=CONTINUOUS},.device=DEVICE_PWM4}, {{.pin=1,.mode=CONTINUOUS},.device=DEVICE_PWM1}, {{.pin=2,.mode=CONTINUOUS},.device=DEVICE_PWM1}};
     for(int i = 0; i < 14; ++i) {
         if(i == 5 || i == 6) continue;
@@ -53,27 +53,27 @@ int main() {
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "0 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-        tstPwm[i].gpio.value = 75;
+        tstPwm[i].gpio.value = 35;
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "7.33 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-        tstPwm[i].gpio.value = 255;
+        tstPwm[i].gpio.value = 128;
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "25 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-        tstPwm[i].gpio.value = 512;
+        tstPwm[i].gpio.value = 256;
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "50 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-        tstPwm[i].gpio.value = 767;
+        tstPwm[i].gpio.value = 384;
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "75 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-        tstPwm[i].gpio.value = 1023;
+        tstPwm[i].gpio.value = 512;
         ioctl(tstPwm[i].device, PWM_WRITE, (void*)&tstPwm[i].gpio);
         printfUART(DEVICE_UART0, "100 = %d\r\n", ioctl(tstPwm[i].device, PWM_READ, (void*)&tstPwm[i].gpio));
         for(int i = 0; i < 5000000; ++i) {};
-    }*/
+    }
 
     /* Test AHT20 */
     /*int ret = aht20_init(DEVICE_I2C1, AHT20_ADDR);
